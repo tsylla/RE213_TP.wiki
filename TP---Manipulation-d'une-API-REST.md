@@ -77,3 +77,24 @@ Les paramètres de date de cette requête comme indique la documentation sont au
 4. Cherchez dans les réponses si un appareil avec l'icao24 **** (Flight Number) et dont le constructeur de l'avion est **Boeing** (manufacturer) est présent. Pour ce faire, trouvez l'appareil avec son icao24, puis interrogez la base des aéronefs à cette adresse : https://opensky-network.org/aircraft-database (ce n'est pas une API, plutôt une page web qui renvoyée).
 
 Réessayez en changeant l'aéroport de départ (au choix) et de destination.
+
+## Combiner des webservices
+Il est possible de combiner plusieurs webservices pour corréler les données et obtenir des résultats pertinents.
+Nous vous demandons maintenant d'utiliser deux API, la même que précédemment (OpenSky) et une API du programme open data du gouvernement français sur les établissements d'Enseignement supérieur : https://www.data.gouv.fr/fr/datasets/r/020eceb9-42ae-4700-b56c-55615a9bdeaf. Le format de la réponse est en json. 
+
+En vous aidant des documentations respectives, faites un script (par exemple en BASH qui utilise des requêtes via curl, ou tout autre langage de votre choix) qui renvoie l'identifiant Icao de l'avion actuellement le plus proche de l'établissement supérieur ENSEIRB-MATMECA de Bordeaux INP, que vous pourrez recupérer avec le champ **recordid** ayant pour valeur **b973a083d437547104c75c1e938d63fde22dffab**. La position géographique (Long, Lat) est dans le champ **coordonnees**.
+
+## Mettre en place une base de données
+
+Pour simplifier l'étape précédente, il serait judicieux de stocker les résultats de chaque requête dans une base de données afin de pouvoir y accéder sans renouveller les requêtes.
+Pour cela, nous vous proposons de mettre en place une base de données locale, MongoDB, et d'utiliser RestHeart\footnote{\url{http://restheart.org/learn/tutorial/}} pour intéragir avec simplement.
+RestHeart utilise Docker et Docker compose, que vous devez installer sur votre système.
+
+## Réaliser votre propre webservice (libre)
+
+Réalisez votre propre webservice, dans le langage que vous souhaitez, qui renvoie l'identifiant Icao de l'avion actuellement le plus proche de l'établissement supérieur Bordeaux INP (comme précédemment) et un autre webservice qui renvoie la compagnie aérienne d'appartenance de l'avion . Vous devrez chercher cette information dans une autre base d'information de vols, par exemple : https://airlabs.co/api/v9/flights. Il vous faut créer un compte pour avoir une clé d'API et consulter les informations IATA : vols et aéronefs.
+
+Pour cela, vos webservices utiliserons les résultats présents dans la base de données.
+Si cependant la base est vide, ou si elle n'a pas été actualisée depuis plus de 1 minute, votre webservice va effectuer les deux requêtes aux deux webservices précédents, et va stocker les résultats dans la base de données.
+
+Une fois réalisé, documentez votre webservice en utilisant Swagger UI.
