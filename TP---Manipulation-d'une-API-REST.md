@@ -65,10 +65,15 @@ Nous utiliserons une API ouverte et gratuite mais avec une inscription obligatoi
 Nous vous conseillons de vous entraîner à utiliser cette API en utilisant curl en ligne de commande dans un premier temps, à l 'aide de la [documentation](https://openskynetwork.github.io/opensky-api/rest.html) des paramètres et des réponses. L'utilisation de cette API nécessite un couple nom d'utilisateur/mot de passe que vous pourrez obtenir après la création d'un compte utilisateur. L'utilisation anonyme est fortement limitée.
 
 ### Exercice
+1. Utilisez l'API OpenSky et recupérer tous les états de vols. `GET /states/all`. Pour bien comprendre la réponse à cette requête, reportez vous à la documentation. 
 
-En utilisant l'API ci-dessus et les documentations associées, cherchez les vols à destination de l'aéroport de Bordeaux Mérignac (code icao **LFBD**). Prenez le soin sauvegarder la réponse dans un fichier json. Ensuite vous pourrez effectuer davantage de requêtes sur ce fichier. 
-Cherchez dans la réponse si un vol avec l'identifiant \textbf{9045} (Flight Number) et dont le constructeur de l'avion est \textbf{Boeing} (manufacturer) est présent. Pour ce faire, trouvez le vol, puis interrogez les informations du vol (fligh\_iata).
+`curl -u "username:password" -s "https://opensky-network.org/api/states/all"`
 
-Réessayez en changeant l'aéroport de départ et de destination et de numéro de vol.
+2. En vous référant à la documentation associée, cherchez les vols au dessus de la France, c'est à dire, de Calais à Perpignan. Pour ce faire, utilisez les paramètres de latitude et de longitude suivants : 50.993,1.736;42.488,3.076. Pour, trouver les vols au-dessus d'une zone géographique, utilisez : GET /states/all suivi des paramètres.
 
-Cherchez les vols de la compagnie \textbf{Air france} à destination de l'aéroport de New york et donnez les immatriculations des avions (reg\_number).
+3. Cherchez les vols à destination de l'aéroport de Bordeaux Mérignac (code icao **LFBD**) sur la période du mois de novembre 2021. L'API d'OpenSky ne donne les informations que sur maximum 7 jours. Pour avoir les informations sur un mois, faites des requêtes successives de 7 jours. Prenez le soin sauvegarder les réponses dans un fichier _json_. Ensuite vous pourrez effectuer davantage de requêtes sur ce fichier en utilisant Python par exemple. 
+Les paramètres de date de cette requête comme indique la documentation sont au format epoch unix. Vous devrez convertir les dates en epoch. Voici un site qui permet de réaliser une telle conversion : https://www.epochconverter.com/.
+
+4. Cherchez dans les réponses si un appareil avec l'icao24 **** (Flight Number) et dont le constructeur de l'avion est **Boeing** (manufacturer) est présent. Pour ce faire, trouvez l'appareil avec son icao24, puis interrogez la base des aéronefs à cette adresse : https://opensky-network.org/aircraft-database (ce n'est pas une API, plutôt une page web qui renvoyée).
+
+Réessayez en changeant l'aéroport de départ (au choix) et de destination.
