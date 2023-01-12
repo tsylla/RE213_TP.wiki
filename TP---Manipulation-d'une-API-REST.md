@@ -92,7 +92,7 @@ RestHeart utilise Docker et Docker compose, que vous devez installer sur votre s
 
 ## Réaliser votre propre webservice (libre)
 
-Réalisez votre propre webservice, dans le langage que vous souhaitez, qui renvoie l'identifiant Icao de l'avion actuellement le plus proche de l'établissement supérieur Bordeaux INP (comme précédemment) et un autre webservice qui renvoie la compagnie aérienne d'appartenance de l'avion . Vous devrez chercher cette information dans une autre base d'information de vols, par exemple : https://airlabs.co/api/v9/flights. Il vous faut créer un compte pour avoir une clé d'API et consulter les informations IATA : vols et aéronefs.
+Réalisez votre propre webservice, dans le langage que vous souhaitez, qui renvoie l'identifiant Icao de l'avion actuellement le plus proche de l'établissement supérieur Bordeaux INP (comme précédemment) et un autre webservice qui renvoie la compagnie aérienne d'appartenance de l'avion . Vous devrez chercher cette information dans une autre base d'information de vols, par exemple : https://airlabs.co/api/v9/flights. Il vous faut créer un compte pour avoir une clé d'API et consulter les informations IATA : vols et aéronefs. Le site pour la documentation et l'obtention d'une clé : https://airlabs.co.
 
 Pour cela, vos webservices utiliserons les résultats présents dans la base de données.
 Si cependant la base est vide, ou si elle n'a pas été actualisée depuis plus de 1 minute, votre webservice va effectuer les deux requêtes aux deux webservices précédents, et va stocker les résultats dans la base de données.
